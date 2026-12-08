@@ -37,7 +37,7 @@ namespace RoasSensor.Editor
         [MenuItem("ROASSensor/Documentation", priority = 100)]
         private static void OpenDocs()
         {
-            Application.OpenURL("https://github.com/rishabhrk2345/Roas-Unity-SDK#readme");
+            Application.OpenURL("https://github.com/ROASSensor/roas-unity-sdk#readme");
         }
     }
 }

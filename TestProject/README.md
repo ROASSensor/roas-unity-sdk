@@ -38,7 +38,7 @@ Rather than fight it, build headless from the command line, which never opens a 
 
 ```bash
 /Applications/Unity/Hub/Editor/2022.3.50f1/Unity.app/Contents/MacOS/Unity \
-  -batchmode -quit -nographics -projectPath ~/Roas-Unity-SDK/TestProject \
+  -batchmode -quit -nographics -projectPath ~/roas-unity-sdk/TestProject \
   -executeMethod RoasBuildScript.BuildIOS -logFile ~/roas-ios-build.log
 ```
 

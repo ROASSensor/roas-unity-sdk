@@ -4,9 +4,9 @@
   "displayName": "ROASSensor SDK",
   "description": "Attribution + revenue tracking for Unity apps and games -- installs, sessions, identity, funnel events and purchase verification against ROASSensor's collector API. Mirrors the wire contract of the ROASSensor Android (Kotlin) and iOS (Swift) SDKs.",
   "unity": "2021.3",
-  "documentationUrl": "https://github.com/rishabhrk2345/Roas-Unity-SDK#readme",
-  "changelogUrl": "https://github.com/rishabhrk2345/Roas-Unity-SDK/blob/main/CHANGELOG.md",
-  "licensesUrl": "https://github.com/rishabhrk2345/Roas-Unity-SDK/blob/main/LICENSE",
+  "documentationUrl": "https://github.com/ROASSensor/roas-unity-sdk#readme",
+  "changelogUrl": "https://github.com/ROASSensor/roas-unity-sdk/blob/main/CHANGELOG.md",
+  "licensesUrl": "https://github.com/ROASSensor/roas-unity-sdk/blob/main/LICENSE",
   "keywords": [
     "attribution",
     "analytics",

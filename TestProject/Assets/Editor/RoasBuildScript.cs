@@ -29,7 +29,7 @@ public static class RoasBuildScript
     /// <summary>
     /// <code>
     /// /Applications/Unity/Hub/Editor/2022.3.50f1/Unity.app/Contents/MacOS/Unity \
-    ///   -batchmode -quit -nographics -projectPath ~/Roas-Unity-SDK/TestProject \
+    ///   -batchmode -quit -nographics -projectPath ~/roas-unity-sdk/TestProject \
     ///   -executeMethod RoasBuildScript.BuildIOS -logFile ~/roas-ios-build.log
     /// </code>
     /// Output lands at <c>~/roas-ios-build/</c> (a sibling of TestProject, not inside the repo).
@@ -59,7 +59,7 @@ public static class RoasBuildScript
     /// <see cref="BuildAndroid"/>.
     /// <code>
     /// /Applications/Unity/Hub/Editor/2022.3.50f1/Unity.app/Contents/MacOS/Unity \
-    ///   -batchmode -quit -nographics -projectPath ~/Roas-Unity-SDK/TestProject \
+    ///   -batchmode -quit -nographics -projectPath ~/roas-unity-sdk/TestProject \
     ///   -executeMethod RoasBuildScript.BuildAndroidApk -logFile ~/roas-android-apk-build.log
     /// </code>
     /// </summary>
@@ -74,7 +74,7 @@ public static class RoasBuildScript
     /// saved to ProjectSettings) and takes noticeably longer. Same prerequisites as <see cref="BuildAndroid"/>.
     /// <code>
     /// /Applications/Unity/Hub/Editor/2022.3.50f1/Unity.app/Contents/MacOS/Unity \
-    ///   -batchmode -quit -nographics -projectPath ~/Roas-Unity-SDK-meta/TestProject \
+    ///   -batchmode -quit -nographics -projectPath ~/roas-unity-sdk-meta/TestProject \
     ///   -executeMethod RoasBuildScript.BuildAndroidApkForEmulator -logFile ~/roas-android-emulator-build.log
     /// </code>
     /// </summary>

@@ -3,8 +3,8 @@
 Attribution and revenue tracking for Unity games and apps — installs, sessions, identity,
 funnel events and fast purchase verification against the ROASSensor collector. This is a
 from-scratch Unity port of the same wire contract the native
-[Android (Kotlin)](https://github.com/harsh-vasundhara/roas-android-sdk) and
-[iOS (Swift)](https://github.com/rishabhrk2345/Roas-ios-SDK) ROASSensor SDKs speak — same
+[Android (Kotlin)](https://github.com/ROASSensor/roas-android-sdk) and
+[iOS (Swift)](https://github.com/ROASSensor/roas-ios-sdk) ROASSensor SDKs speak — same
 endpoints, same session rules, same HMAC signing, same PII hashing. A customer comparing a
 native app and a Unity game in one dashboard sees one consistent definition of a session and
 an install, not three.
@@ -14,13 +14,13 @@ an install, not three.
 Package Manager → Add package from git URL:
 
 ```
-https://github.com/rishabhrk2345/Roas-Unity-SDK.git?path=UnityPackage
+https://github.com/ROASSensor/roas-unity-sdk.git?path=UnityPackage
 ```
 
 Or add directly to `Packages/manifest.json`:
 
 ```json
-"com.roassensor.unity-sdk": "https://github.com/rishabhrk2345/Roas-Unity-SDK.git?path=UnityPackage"
+"com.roassensor.unity-sdk": "https://github.com/ROASSensor/roas-unity-sdk.git?path=UnityPackage"
 ```
 
 (the package itself lives in the repo's `UnityPackage/` subfolder — `?path=` is UPM's standard
