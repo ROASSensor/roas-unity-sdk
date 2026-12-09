@@ -14,14 +14,16 @@ an install, not three.
 Package Manager → Add package from git URL:
 
 ```
-https://github.com/ROASSensor/roas-unity-sdk.git?path=UnityPackage
+https://github.com/ROASSensor/roas-unity-sdk.git?path=UnityPackage#v0.1.10
 ```
 
 Or add directly to `Packages/manifest.json`:
 
 ```json
-"com.roassensor.unity-sdk": "https://github.com/ROASSensor/roas-unity-sdk.git?path=UnityPackage"
+"com.roassensor.unity-sdk": "https://github.com/ROASSensor/roas-unity-sdk.git?path=UnityPackage#v0.1.10"
 ```
+
+The `#v0.1.10` tag pins your project to that release: a newer one reaches your app only when you change the tag (see `CHANGELOG.md`). Leaving the tag off installs whatever is newest on `main`, so keep it.
 
 (the package itself lives in the repo's `UnityPackage/` subfolder — `?path=` is UPM's standard
 way of pointing a git dependency at a subdirectory of a monorepo, needed here because
