@@ -36,6 +36,14 @@ namespace RoasSensor.Editor
             project.AddFrameworkToProject(targetGuid, "AdServices.framework", true);
             project.AddFrameworkToProject(targetGuid, "StoreKit.framework", false);
 
+            // Plugins/iOS/RoasPurchaseObserver.swift compiles into UnityFramework. Xcode refuses a
+            // Swift file in a target with no SWIFT_VERSION, so set one only where the project (or
+            // another plugin) has not already chosen it.
+            if (string.IsNullOrEmpty(project.GetBuildPropertyForAnyConfig(targetGuid, "SWIFT_VERSION")))
+            {
+                project.SetBuildProperty(targetGuid, "SWIFT_VERSION", "5.0");
+            }
+
             project.WriteToFile(pbxPath);
 
             // com.unity.purchasing adds the In-App Purchase capability to every target's

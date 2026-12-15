@@ -45,6 +45,12 @@ namespace RoasSensor
                  "real secret into source control -- inject it at build time instead.")]
         public string iosAppSecret;
 
+        [Tooltip("iOS 15+: report every purchase and renewal to ROAS Sensor automatically, however " +
+                 "it was made (Unity IAP, RevenueCat, StoreKit), so each sale is tied to this install. " +
+                 "Needs the App Store In-App Purchase key selected on the app's Revenue tab. Never " +
+                 "finishes a transaction.")]
+        public bool iosObservePurchases;
+
         [Header("Options")]
         [Tooltip("Call Roas.Initialize automatically on game start, as early as possible -- " +
                  "the Unity equivalent of calling Roas.initialize() from Application.onCreate. " +

@@ -30,6 +30,30 @@ namespace RoasSensor.Platform
         public static void UpdateConversionValue(int value, string coarse, bool lockWindow) =>
             _roas_updateConversionValue(value, coarse, lockWindow ? 1 : 0);
 
+        // Automatic purchase reporting (RoasPurchaseObserver.swift). The Swift side applies the
+        // eligibility and once-per-transaction rules; this only carries each new transaction id
+        // back. The callback arrives on a StoreKit background thread, so the handler must hop to
+        // the main thread before it touches PlayerPrefs or the transport.
+        private delegate void PurchaseObservedCallback(string transactionId);
+
+        [DllImport("__Internal")] private static extern void _roas_startPurchaseObserver(PurchaseObservedCallback callback);
+
+        private static Action<string> _onPurchaseObserved;
+        // Held in a static field so the delegate the native side keeps a pointer to is never collected.
+        private static readonly PurchaseObservedCallback PurchaseObserved = OnPurchaseObservedNative;
+
+        [AOT.MonoPInvokeCallback(typeof(PurchaseObservedCallback))]
+        private static void OnPurchaseObservedNative(string transactionId)
+        {
+            if (!string.IsNullOrEmpty(transactionId)) _onPurchaseObserved?.Invoke(transactionId);
+        }
+
+        public static void StartPurchaseObserver(Action<string> onPurchase)
+        {
+            _onPurchaseObserved = onPurchase;
+            _roas_startPurchaseObserver(PurchaseObserved);
+        }
+
         private static string MarshalAndFree(IntPtr ptr)
         {
             if (ptr == IntPtr.Zero) return null;

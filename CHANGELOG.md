@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.12
+
+- **Automatic purchase reporting on iOS.** `Roas.Initialize(..., observePurchases: true)` (or the
+  `RoasSettings` asset's new **iOS Observe Purchases** box) watches the App Store with StoreKit 2 on
+  iOS 15+ and calls `VerifyPurchase(transactionId:)` for each new purchase and renewal, however it was
+  made: Unity IAP, RevenueCat or StoreKit. It follows the native iOS SDK's rules (verified
+  transactions only, none from before it was turned on, none revoked, one report per transaction,
+  never `finish()`). New file `Runtime/Plugins/iOS/RoasPurchaseObserver.swift`; the iOS post-process
+  now sets `SWIFT_VERSION` on UnityFramework when the project has none. Off by default. Not yet run
+  on a device.
+
 ## 0.1.11
 
 - **Uninstall measurement.** `Roas.RegisterPushToken(token)` sends the device's push token (the FCM

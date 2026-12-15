@@ -76,7 +76,7 @@ namespace RoasSensor
                 return;
             }
             SetLogLevel(settings.logLevel);
-            Initialize(publicKey, settings.customerUserId, settings.ResolvedBaseUrl(), settings.AppSecretForCurrentPlatform(), settings.MetaAppIdForCurrentPlatform());
+            Initialize(publicKey, settings.customerUserId, settings.ResolvedBaseUrl(), settings.AppSecretForCurrentPlatform(), settings.MetaAppIdForCurrentPlatform(), settings.iosObservePurchases);
             if (settings.requestTrackingAuthorizationOnLaunch)
             {
 #if UNITY_IOS && !UNITY_EDITOR
@@ -111,7 +111,15 @@ namespace RoasSensor
         /// referrer carries. Needs the three &lt;queries&gt; entries from this package's README in
         /// the game's Android manifest. Ignored on iOS and when null or blank. LAST, like
         /// <c>appSecret</c> before it, so existing positional calls keep their meaning.</param>
-        public static void Initialize(string publicKey, string customerUserId = null, string baseUrl = null, string appSecret = null, string metaAppId = null)
+        /// <param name="observePurchases">iOS only (iOS 15+): watch the App Store and report every
+        /// purchase and renewal to ROAS Sensor the moment it is confirmed, however it was made
+        /// (Unity IAP, RevenueCat, StoreKit), so each sale is tied to this install without calling
+        /// <see cref="VerifyPurchase"/> yourself. Only the transaction id is sent; the amount is the
+        /// one Apple reports. Needs the App Store In-App Purchase key selected on the app's Revenue
+        /// tab, never finishes a transaction, and reports only purchases made after it was turned
+        /// on for this install. Off by default; ignored on Android. Last, so existing calls keep
+        /// their meaning.</param>
+        public static void Initialize(string publicKey, string customerUserId = null, string baseUrl = null, string appSecret = null, string metaAppId = null, bool observePurchases = false)
         {
             lock (InitLock)
             {
@@ -148,6 +156,16 @@ namespace RoasSensor
 
             _transport.Flush(); // deliver anything queued from a previous offline launch
 
+#if UNITY_IOS && !UNITY_EDITOR
+            if (observePurchases)
+            {
+                // Each id arrives on a StoreKit thread; VerifyPurchase touches PlayerPrefs and the
+                // transport, which belong to the main thread.
+                var runtime = _runtime;
+                RoasIOSBridge.StartPurchaseObserver(id => runtime.RunOnMainThread(() => VerifyPurchase(transactionId: id)));
+            }
+#endif
+
             if (!_storage.InstallReported)
             {
                 ReportFirstOpen(customerUserId);
@@ -178,7 +196,7 @@ namespace RoasSensor
                 return;
             }
             SetLogLevel(settings.logLevel);
-            Initialize(settings.PublicKeyForCurrentPlatform(), settings.customerUserId, settings.ResolvedBaseUrl(), settings.AppSecretForCurrentPlatform(), settings.MetaAppIdForCurrentPlatform());
+            Initialize(settings.PublicKeyForCurrentPlatform(), settings.customerUserId, settings.ResolvedBaseUrl(), settings.AppSecretForCurrentPlatform(), settings.MetaAppIdForCurrentPlatform(), settings.iosObservePurchases);
         }
 
         /// <summary>

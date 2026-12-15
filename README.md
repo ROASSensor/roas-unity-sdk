@@ -213,6 +213,22 @@ purchase attributes to nothing. Use `Roas.AppAccountToken()` (iOS only, returns 
 that path instead. There is no shared "purchase id" helper on purpose — the platforms are not
 interchangeable here.
 
+### iOS: report every purchase automatically (`observePurchases`, 0.1.12+)
+
+```csharp
+Roas.Initialize(publicKey, baseUrl: "https://core.roassensor.com", observePurchases: true);
+```
+
+or tick **iOS Observe Purchases** on the `RoasSettings` asset. On iOS 15+ the SDK then watches the
+App Store (`Runtime/Plugins/iOS/RoasPurchaseObserver.swift`, StoreKit 2) and calls
+`VerifyPurchase(transactionId:)` for each new purchase and renewal, however it was made: Unity IAP,
+RevenueCat (which cannot set an `appAccountToken`, so without this its sales arrive with no install
+behind them), or StoreKit directly. Only the transaction id is sent; the amount is Apple's. It needs
+the App Store **In-App Purchase key** selected on the app's Revenue tab, never finishes a
+transaction, and reports only purchases made after it was turned on for that install. Off by
+default; ignored on Android. The Swift file compiles into UnityFramework; the iOS post-process sets
+`SWIFT_VERSION` there if the project has none.
+
 ## Revenue never comes from the client
 
 `Roas.Track` and `Roas.VerifyPurchase` never assert an amount — a game binary can be tampered
