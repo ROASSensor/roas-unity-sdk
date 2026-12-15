@@ -14,16 +14,16 @@ an install, not three.
 Package Manager → Add package from git URL:
 
 ```
-https://github.com/ROASSensor/roas-unity-sdk.git?path=UnityPackage#v0.1.10
+https://github.com/ROASSensor/roas-unity-sdk.git?path=UnityPackage#v0.1.11
 ```
 
 Or add directly to `Packages/manifest.json`:
 
 ```json
-"com.roassensor.unity-sdk": "https://github.com/ROASSensor/roas-unity-sdk.git?path=UnityPackage#v0.1.10"
+"com.roassensor.unity-sdk": "https://github.com/ROASSensor/roas-unity-sdk.git?path=UnityPackage#v0.1.11"
 ```
 
-The `#v0.1.10` tag pins your project to that release: a newer one reaches your app only when you change the tag (see `CHANGELOG.md`). Leaving the tag off installs whatever is newest on `main`, so keep it.
+The `#v0.1.11` tag pins your project to that release: a newer one reaches your app only when you change the tag (see `CHANGELOG.md`). Leaving the tag off installs whatever is newest on `main`, so keep it.
 
 (the package itself lives in the repo's `UnityPackage/` subfolder — `?path=` is UPM's standard
 way of pointing a git dependency at a subdirectory of a monorepo, needed here because
@@ -161,6 +161,24 @@ carries the advertising id, so Google can match it.
 **Status:** checked on an Android emulator against the collector (both flags on the first beacon, a
 refusal sent as `false`). The advertising id on a verified purchase has not been exercised: it needs a
 device with Play Services and a real purchase.
+
+## Uninstall measurement (optional)
+
+Give the SDK the device's push token and ROAS Sensor can estimate uninstalls: a daily check asks Firebase
+(Android) or Apple (iOS) whether the token is still alive. Pass the **FCM registration token on Android**
+and the **APNs device token on iOS** (hex text), after `Roas.Initialize`, and again whenever the token
+changes:
+
+```csharp
+Roas.RegisterPushToken(token);
+```
+
+Nothing is shown to the player. On iOS a Firebase token is not sent (Apple's service only knows its own
+device token) and the SDK logs an error saying so. It does nothing in the Editor or on other platforms.
+The panel also needs your Firebase service account (Android) or APNs key (iOS) on the app's SDK tab before
+any uninstall is counted.
+
+**Status:** the token formatting is covered by EditMode tests; the call has not been exercised on a device.
 
 ## Deep links: two halves, both required
 

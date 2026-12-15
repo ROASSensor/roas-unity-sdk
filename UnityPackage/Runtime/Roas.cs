@@ -293,6 +293,42 @@ namespace RoasSensor
 #endif
         }
 
+        /// <summary>
+        /// Register the device's push token so uninstalls can be measured. Pass the Firebase
+        /// registration token on Android and the APNs device token (hex text) on iOS, and call
+        /// it again whenever the token changes. Nothing is shown to the player and no
+        /// notification permission is needed for this. On iOS a Firebase token is ignored
+        /// (Apple's service only knows its own device token); a blank token is ignored; in the
+        /// Editor and on other platforms it does nothing.
+        /// </summary>
+        public static void RegisterPushToken(string token)
+        {
+            if (!_initialized || string.IsNullOrWhiteSpace(token)) return;
+            string platform;
+            string value;
+            switch (Application.platform)
+            {
+                case RuntimePlatform.Android:
+                    platform = "fcm";
+                    value = token.Trim();
+                    break;
+                case RuntimePlatform.IPhonePlayer:
+                    platform = "apns";
+                    value = RoasHashing.ApnsTokenHex(token);
+                    if (value == null)
+                    {
+                        if (LogLevel >= RoasLogLevel.Error)
+                            Debug.LogError("[RoasSensor] RegisterPushToken: on iOS pass the APNs device token as hex text, not a Firebase token.");
+                        return;
+                    }
+                    break;
+                default:
+                    return;
+            }
+            var body = BaseBody().Put("platform", platform).Put("token", value);
+            _transport.Send("/api/tracking/mobile/push-token", body);
+        }
+
         /// <summary>Record a funnel/behaviour event (never revenue -- see <see cref="RoasEvent"/>).</summary>
         public static void Track(RoasEvent evt, string name = null, IDictionary<string, object> properties = null)
         {

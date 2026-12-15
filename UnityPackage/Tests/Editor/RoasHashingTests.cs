@@ -71,5 +71,22 @@ namespace RoasSensor.Tests
                 Assert.IsTrue((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'), $"unexpected hex char '{c}'");
             }
         }
+
+        [Test]
+        public void ApnsTokenHex_AcceptsHexInAnyCaseAndOldDescriptionForm()
+        {
+            Assert.AreEqual("a1b2c3d4", RoasHashing.ApnsTokenHex("A1B2C3D4"));
+            Assert.AreEqual("a1b2c3d4", RoasHashing.ApnsTokenHex("<a1b2 c3d4>"));
+        }
+
+        [Test]
+        public void ApnsTokenHex_RefusesWhatIsNotAnApnsToken()
+        {
+            // A Firebase registration token: Apple's service would never accept it.
+            Assert.IsNull(RoasHashing.ApnsTokenHex("dGhpcy1pcy1mY206QVBBOTFi-token_value"));
+            Assert.IsNull(RoasHashing.ApnsTokenHex("abc"));   // an odd number of digits
+            Assert.IsNull(RoasHashing.ApnsTokenHex(""));
+            Assert.IsNull(RoasHashing.ApnsTokenHex(null));
+        }
     }
 }

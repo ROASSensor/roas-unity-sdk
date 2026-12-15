@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.11
+
+- **Uninstall measurement.** `Roas.RegisterPushToken(token)` sends the device's push token (the FCM
+  registration token on Android, the APNs device token as hex text on iOS) so uninstalls can be estimated.
+  Call it after `Initialize` and again whenever the token changes. A Firebase token on iOS is not sent.
+  New EditMode tests for the token formatting; not yet exercised on a device.
+- **Beacons name the SDK.** Every beacon now carries `sdk_name: "unity"` beside `sdk_version`. Unity is
+  versioned apart from the native SDKs and its numbers collide with theirs, so without it the app's SDK
+  page called a current Unity build (0.1.10) "older" than the native Android SDK (0.1.12). No API change.
+
 ## 0.1.10
 
 - **Google ad consent (Android).** `Roas.SetGoogleConsent(adUserData, adPersonalization)` relays the two

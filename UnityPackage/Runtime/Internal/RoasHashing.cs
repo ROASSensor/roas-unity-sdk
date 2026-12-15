@@ -78,5 +78,25 @@ namespace RoasSensor.Internal
             }
             return result.ToString();
         }
+
+        /// <summary>
+        /// An APNs device token as lowercase hex, or null when <paramref name="token"/> is
+        /// not one. Spaces and the angle brackets of an old <c>NSData</c> description are
+        /// tolerated. A Firebase registration token is not hex, so passing one on iOS is
+        /// refused here rather than stored as a token Apple would never accept.
+        /// </summary>
+        public static string ApnsTokenHex(string token)
+        {
+            if (string.IsNullOrEmpty(token)) return null;
+            var hex = new StringBuilder(token.Length);
+            foreach (var c in token)
+            {
+                if (char.IsWhiteSpace(c) || c == '<' || c == '>') continue;
+                var lower = char.ToLowerInvariant(c);
+                if (!((lower >= '0' && lower <= '9') || (lower >= 'a' && lower <= 'f'))) return null;
+                hex.Append(lower);
+            }
+            return hex.Length > 0 && hex.Length % 2 == 0 ? hex.ToString() : null;
+        }
     }
 }
