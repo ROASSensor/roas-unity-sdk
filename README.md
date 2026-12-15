@@ -271,6 +271,14 @@ open via Window → General → Test Runner → EditMode. `RoasMetaReferrerTests
 platform-independent half of Meta's install referrer (app id rules, which answer wins, the beacon
 fields) and mirrors the Android SDK's `MetaInstallReferrerReaderTest`; all 40 EditMode tests pass on 2022.3.50f1.
 Headless: `Unity -batchmode -projectPath TestProject -runTests -testPlatform EditMode -logFile -`.
+
+**Building iOS from the command line (CI): pass `-buildTarget iOS`.** `Editor/RoasIOSPostProcessBuild.cs`
+is compiled only while the project's active platform is iOS (`#if UNITY_IOS`), so a batch build of a
+project last opened as another platform switches to iOS mid-build without it: the generated Xcode
+project then lacks AdSupport / AppTrackingTransparency / AdServices and fails to link
+(`_OBJC_CLASS_$_ATTrackingManager` not found). With the flag the build log shows
+`[RoasSensor] iOS post-process complete`. A project built from the Editor with iOS selected is not
+affected. Build the generated project through `Unity-iPhone.xcworkspace` when it has one (CocoaPods).
 The Android read itself (`RoasAndroidBridge.ReadMetaInstallReferrer`, raw JNI) needs a device with
 a Facebook app and a Meta ad to exercise end to end.
 
